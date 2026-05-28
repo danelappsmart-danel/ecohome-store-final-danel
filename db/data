@@ -1,0 +1,37 @@
+COPY public.users (id, username, email, password_hash, role, created_at) FROM stdin;
+1	Danel	danel@pulecio.com	$2a$10$z7moQVgr0TtSvnGwsJrTgenptlovkI7FE..umH8HcNABCpdEYHCTW	CLIENT	2026-05-06 08:59:02.051815
+2	Guillermo	Guillermo@pulecio.com	$2a$10$SNaf5AA1fzR50MFzLl.vzeKTqDsoAz9yCwM5xvoB7q2aExMnXc7Pa	ADMIN	2026-05-06 10:50:39.05704
+\.
+
+COPY public.messages (id, user_id, content, created_at) FROM stdin;
+10	1	Hola buen dia	2026-05-14 12:36:37.200863
+11	2	buen dia, todo bien	2026-05-14 12:36:51.612674
+12	1	queria pedir tu ayuda	2026-05-14 12:37:03.120487
+13	1	para validar el uso de este chat	2026-05-14 12:37:09.847556
+14	2	claro, perfecto	2026-05-14 12:37:15.553008
+15	2	como puedo ayudar	2026-05-14 12:37:20.330733
+16	1	hola	2026-05-21 12:00:33.826717
+17	2	todo bien por alla en flutter	2026-05-21 12:23:14.495842
+18	1	si desde aca todo esta super	2026-05-21 12:23:31.799063
+19	1	Flutter funcionando.. escribiendo, leyendo y enviando	2026-05-21 12:40:31.317614
+20	2	excelente, igualmente en React	2026-05-21 12:40:46.490042
+21	2	Hola de nuevo, esta es una prueba de envio de mensaje	2026-05-27 16:31:15.260734
+22	1	que bueno q estes de nuevo, haciendo pruebas	2026-05-27 16:32:26.870399
+\.
+
+COPY public.products (id, name, price, created_at, updated_at, created_by) FROM stdin;
+8	Sombrilla Terraza	111111.00	2026-05-21 13:06:01.896933	\N	2
+3	comedor	2000.00	2026-05-05 09:37:41.229644	\N	2
+4	Cocina	15000.00	2026-05-06 20:43:19.441291	\N	2
+5	Mueble lino	3000.00	2026-05-06 22:36:26.424111	\N	2
+6	Mueble cuero	3000.00	2026-05-06 22:45:55.743315	\N	2
+2	Cocina Artesanal	1000001.00	2026-05-05 09:32:37.680076	2026-05-06 22:47:09.296028	2
+7	Mueble deco	9999.00	2026-05-21 12:52:48.301579	\N	2
+9	Silla Terraza	2222.00	2026-05-21 15:34:46.262377	\N	2
+10	Sofa interior	33333.00	2026-05-21 15:39:42.634885	\N	2
+11	Tapete uso exterior tierra	777777.00	2026-05-27 16:27:10.519182	\N	2
+\.
+
+SELECT pg_catalog.setval('public.messages_id_seq', 22, true);
+SELECT pg_catalog.setval('public.products_id_seq', 11, true);
+SELECT pg_catalog.setval('public.users_id_seq', 2, true);
